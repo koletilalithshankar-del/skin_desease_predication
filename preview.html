@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skin Disease Identification System - Preview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            900: '#134e4a',
+                        },
+                        dark: {
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            700: '#334155',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="min-h-screen antialiased bg-gray-50 dark:bg-slate-900 text-gray-900 dark:text-gray-100 flex flex-col transition-colors duration-300">
+    
+    <!-- Navigation Bar -->
+    <nav class="w-full h-16 bg-white/80 dark:bg-slate-800/80 backdrop-blur-md shadow-sm flex items-center justify-between px-6 z-10 sticky top-0 border-b border-gray-100 dark:border-slate-700">
+        <div class="font-bold text-xl text-primary-600 dark:text-primary-500 flex items-center gap-2 cursor-pointer" onclick="toggleView('landing')">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+            Skin AI
+        </div>
+        <div class="flex gap-4 items-center">
+            <button onclick="toggleView('landing')" class="px-4 py-2 text-sm font-medium hover:text-primary-500 transition-colors">Home</button>
+            <button onclick="toggleView('dashboard')" class="px-4 py-2 text-sm font-medium hover:text-primary-500 transition-colors">Dashboard</button>
+            <button onclick="toggleView('appointment')" class="px-4 py-2 text-sm font-medium hover:text-primary-500 transition-colors">Find Doctor</button>
+            <button onclick="toggleView('login')" class="px-4 py-2 text-sm font-medium bg-primary-600 text-white rounded-md hover:bg-primary-700 shadow-sm transition-colors">Login</button>
+            <button onclick="toggleTheme()" class="p-2 ml-2 rounded-full hover:bg-gray-100 dark:hover:bg-slate-700 transition">
+                <svg class="w-5 h-5 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- Workspace -->
+    <main class="flex-1 flex flex-col w-full relative">
+        
+        <!-- View 1: Landing -->
+        <div id="view-landing" class="block w-full">
+            <div class="flex flex-col items-center justify-center flex-1 px-4 text-center py-32 gap-8 bg-gradient-to-b from-teal-50 to-white dark:from-slate-900 dark:to-slate-900 border-b border-gray-100 dark:border-slate-800 relative overflow-hidden">
+                <div class="absolute -top-40 -left-40 w-96 h-96 bg-primary-400 opacity-20 blur-3xl rounded-full"></div>
+                <div class="absolute top-40 -right-40 w-96 h-96 bg-blue-400 opacity-20 blur-3xl rounded-full"></div>
+                
+                <div class="space-y-6 max-w-3xl relative z-10">
+                    <span class="px-4 py-1.5 rounded-full bg-primary-100 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400 text-sm font-bold tracking-wide shadow-sm border border-primary-200 dark:border-primary-800">New: ResNet Confidence Engine 2.0</span>
+                    <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-blue-600 dark:from-primary-400 dark:to-blue-500 py-2">
+                        Skin Disease Identification Using Images
+                    </h1>
+                </div>
+
+                <div class="flex gap-4 mt-8 relative z-10">
+                    <button 
+                        onclick="toggleView('login')"
+                        class="px-8 py-4 bg-primary-600 hover:bg-primary-500 text-white rounded-full font-semibold transition-all transform hover:scale-105 shadow-[0_10px_30px_-10px_rgba(20,184,166,0.6)] flex items-center gap-2"
+                    >
+                        Try Diagnostic Demo
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                    </button>
+                    <button onclick="alert('The complete Next.js React frontend and Flask Python backend codebase has been successfully generated globally in the ./frontend and ./backend folders! Open them in your IDE to see the real code.')" class="px-8 py-4 bg-white dark:bg-slate-800 hover:bg-gray-50 dark:hover:bg-slate-700 text-gray-900 dark:text-white rounded-full font-semibold transition-all shadow border border-gray-200 dark:border-gray-700">
+                        View Code Architecture
+                    </button>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 py-20 px-8 w-full max-w-7xl mx-auto text-left" id="features">
+                <div class="p-8 bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 hover:-translate-y-1 transition-transform">
+                    <div class="w-14 h-14 bg-primary-100 dark:bg-primary-900/30 rounded-xl flex items-center justify-center mb-6 text-primary-600">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-gray-800 dark:text-white">High Accuracy CNNs</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Trained on thousands of diverse clinical images using state-of-the-art Convolutional Neural Networks to deliver robust predictive power.</p>
+                </div>
+                
+                <div class="p-8 bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 hover:-translate-y-1 transition-transform">
+                    <div class="w-14 h-14 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center mb-6 text-blue-600">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-gray-800 dark:text-white">Instant Results</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Get predictions, algorithmic confidence scores, and healthcare recommendations in real-time right after successfully uploading.</p>
+                </div>
+
+                <div class="p-8 bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 hover:-translate-y-1 transition-transform">
+                    <div class="w-14 h-14 bg-purple-100 dark:bg-purple-900/30 rounded-xl flex items-center justify-center mb-6 text-purple-600">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-gray-800 dark:text-white">Private & Secure</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Your health data is encrypted via JWT and securely stored in MongoDB. We ensure confidentiality across the entire ecosystem.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- View 1.5: Login -->
+        <div id="view-login" class="hidden w-full flex-1 flex items-center justify-center py-20 px-4 bg-gray-50 dark:bg-slate-900 relative h-[80vh]">
+            <div class="w-full max-w-md p-8 bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 z-10 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary-500 to-blue-500"></div>
+                <h2 class="text-3xl font-bold text-center mb-2 text-gray-900 dark:text-white mt-4">Welcome Back</h2>
+                <p class="text-center text-gray-500 mb-8">Log in to manage your medical history</p>
+                
+                <form onsubmit="handleLogin(event)" class="space-y-5">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Email Address</label>
+                        <div class="relative">
+                            <input 
+                                type="email" 
+                                required
+                                class="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-slate-900/50 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 focus:border-primary-500 focus:outline-none transition-colors"
+                                placeholder="doctor@example.com"
+                            />
+                            <svg class="w-5 h-5 text-gray-400 absolute left-3 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"></path></svg>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Password</label>
+                             <a href="#" class="text-sm text-primary-600 hover:underline">Forgot?</a>
+                        </div>
+                        <div class="relative">
+                            <input 
+                                type="password"
+                                required 
+                                class="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-slate-900/50 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary-500 focus:border-primary-500 focus:outline-none transition-colors"
+                                placeholder="••••••••"
+                            />
+                            <svg class="w-5 h-5 text-gray-400 absolute left-3 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        </div>
+                    </div>
+                    
+                    <button 
+                        type="submit" 
+                        id="loginBtn"
+                        class="w-full mt-4 py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-lg font-semibold shadow-[0_4px_14px_0_rgba(20,184,166,0.39)] transition-colors flex justify-center items-center gap-2"
+                    >
+                        Log In
+                    </button>
+                </form>
+                
+                <p class="mt-8 text-center text-sm text-gray-600 dark:text-gray-400">
+                    Don't have an account? <a href="#" class="text-primary-600 font-semibold hover:underline">Register here</a>
+                </p>
+            </div>
+            
+            <div class="absolute top-1/4 -right-20 w-72 h-72 bg-gradient-to-br from-primary-400/20 to-blue-400/20 blur-3xl rounded-full"></div>
+            <div class="absolute bottom-1/4 -left-20 w-72 h-72 bg-gradient-to-tr from-purple-400/20 to-primary-400/20 blur-3xl rounded-full"></div>
+        </div>
+
+        <!-- View 2: Dashboard/Predict -->
+        <div id="view-dashboard" class="hidden w-full flex-1 px-6 py-12 max-w-7xl mx-auto">
+            <div class="mb-12 text-center">
+                <span class="px-3 py-1 bg-yellow-100 text-yellow-800 text-xs font-bold rounded-full mb-4 inline-block tracking-widest uppercase">Preview Mode</span>
+                <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Patient Diagnostics Workspace</h1>
+                <p class="text-gray-500 dark:text-gray-400 text-lg">Safely upload a skin image to run a full diagnostic inference protocol.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Upload Column -->
+                <div class="space-y-6">
+                    <div id="dropzone" class="border-2 border-dashed border-gray-300 dark:border-slate-600 rounded-3xl p-10 flex flex-col items-center justify-center bg-white dark:bg-slate-800 shadow-[0_4px_10px_rgb(0,0,0,0.02)] hover:border-primary-500 hover:bg-primary-50/50 dark:hover:bg-slate-800/80 transition-all cursor-pointer min-h-[300px] relative overflow-hidden group">
+                        
+                        <div id="upload-prompt" class="text-center">
+                            <div class="w-16 h-16 bg-primary-100 dark:bg-primary-900/30 rounded-2xl flex items-center justify-center mx-auto mb-4 text-primary-600 group-hover:scale-110 transition-transform">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                            </div>
+                            <p class="font-bold text-gray-700 dark:text-gray-300 text-lg">Drag and drop disease image</p>
+                            <p class="text-sm mt-1 text-gray-400">Supports JPG, PNG (Max 5MB)</p>
+                            <button class="mt-6 px-6 py-2 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-slate-700 font-semibold rounded-lg shadow-sm">Browse Files</button>
+                        </div>
+                        
+                        <img id="image-preview" class="hidden absolute inset-0 w-full h-full object-cover rounded-3xl z-10" />
+                        
+                        <input type="file" id="file-input" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20" onchange="handleImage(event)">
+                    </div>
+
+                    <button id="predict-btn" onclick="runAnalysis()" disabled class="w-full py-4 text-lg font-bold rounded-2xl shadow-lg transition-all scale-100 bg-gray-200 text-gray-400 cursor-not-allowed dark:bg-slate-700 dark:text-gray-500">
+                        Run Neural Diagnostics
+                    </button>
+                </div>
+
+                <!-- Results Column -->
+                <div class="h-full relative">
+                    <!-- Placeholder state -->
+                    <div id="results-placeholder" class="h-full min-h-[400px] border border-gray-100 dark:border-slate-700 rounded-3xl bg-gray-50/50 dark:bg-slate-800/50 flex flex-col items-center justify-center text-center p-8">
+                        <svg class="w-16 h-16 text-gray-300 dark:text-gray-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        <p class="text-xl font-semibold text-gray-400 dark:text-gray-500">Analysis Report Empty</p>
+                        <p class="text-sm text-gray-400 mt-2">Upload a scan and run diagnostics to see the predictive breakdown.</p>
+                    </div>
+
+                    <!-- Loading State -->
+                    <div id="loading" class="hidden h-full min-h-[400px] absolute inset-0 border border-gray-100 dark:border-slate-700 rounded-3xl bg-white/90 dark:bg-slate-800/90 backdrop-blur-sm flex flex-col items-center justify-center space-y-6 z-30">
+                        <div class="relative w-20 h-20">
+                            <div class="absolute inset-0 border-4 border-gray-200 dark:border-gray-700 rounded-full"></div>
+                            <div class="absolute inset-0 border-4 border-primary-500 border-t-transparent rounded-full animate-spin"></div>
+                        </div>
+                        <p class="font-bold text-xl animate-pulse text-gray-700 dark:text-gray-200">Processing via OpenCV & ResNet...</p>
+                    </div>
+
+                    <!-- Results State -->
+                    <div id="results" class="hidden absolute inset-0 bg-white dark:bg-slate-800 rounded-3xl shadow-xl dark:shadow-[0_20px_50px_rgb(0,0,0,0.2)] border border-gray-100 dark:border-slate-700 p-8 flex flex-col justify-between overflow-y-auto w-full">
+                        <div>
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-2xl font-extrabold flex items-center gap-2">
+                                    Analysis Results
+                                    <svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                </h3>
+                                <span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-bold rounded-full">Completed</span>
+                            </div>
+                            
+                            <div class="bg-gray-50 dark:bg-slate-900 border border-gray-100 dark:border-slate-700 p-6 rounded-2xl mb-8">
+                                <p class="text-sm text-gray-500 font-semibold mb-1 uppercase tracking-wide">Predicted Condition</p>
+                                <p class="text-4xl font-black text-primary-600 dark:text-primary-400" id="diagnosis">Melanoma</p>
+                            </div>
+                            
+                            <div class="mb-8">
+                                <div class="flex justify-between items-end mb-2">
+                                    <p class="text-sm font-semibold text-gray-600 dark:text-gray-400">Algorithmic Confidence Score</p>
+                                    <p class="text-2xl font-bold tabular-nums" id="confidence">89.4%</p>
+                                </div>
+                                <div class="w-full bg-gray-200 dark:bg-slate-700 rounded-full h-4 overflow-hidden relative">
+                                    <div class="bg-gradient-to-r from-teal-400 to-blue-500 h-4 rounded-full transition-all duration-1000 w-0" id="confidence-bar"></div>
+                                </div>
+                            </div>
+
+                            <div class="border-t border-gray-100 dark:border-slate-700 pt-6">
+                                <h4 class="text-lg font-bold mb-3 flex items-center gap-2">
+                                    <svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                                    Symptoms & Precautions
+                                </h4>
+                                <div class="bg-amber-50 dark:bg-amber-900/20 border border-amber-100 dark:border-amber-900/50 p-5 rounded-2xl">
+                                    <p class="text-amber-900 dark:text-amber-200" id="precautions">
+                                        Avoid sun exposure during peak hours, wear sunscreen daily, wear protective clothing. Schedule regular skin exams.
+                                    </p>
+                                </div>
+                                <div class="mt-4 p-5 rounded-2xl bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-900/50 flex gap-3">
+                                    <svg class="w-6 h-6 text-red-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                                    <p class="text-red-800 dark:text-red-200 font-bold" id="severity">Severity is Critical: We strongly recommend seeing a specialist immediately.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 flex gap-4 w-full">
+                            <button class="flex-1 py-4 border-2 border-primary-600 text-primary-600 dark:text-primary-400 dark:border-primary-600 hover:bg-primary-50 dark:hover:bg-primary-900/30 rounded-2xl font-bold transition-colors flex items-center justify-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                Save Report
+                            </button>
+                            <button onclick="toggleView('appointment')" class="flex-1 py-4 bg-primary-600 hover:bg-primary-700 text-white rounded-2xl font-bold transition-colors flex items-center justify-center gap-2 shadow-lg shadow-primary-500/20">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                Find Doctor
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- View 3: Appointments -->
+        <div id="view-appointment" class="hidden w-full flex-1 px-6 py-12 max-w-7xl mx-auto">
+            <div class="mb-10 text-center">
+                <h2 class="text-4xl font-extrabold mb-3">Find Care Near You</h2>
+                <p class="text-gray-500 dark:text-gray-400">Book an appointment with top dermatology specialists based on your visual diagnostics.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <!-- Hospitals List -->
+                <div class="bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-slate-700">
+                    <h3 class="text-2xl font-bold mb-6">Nearby Specialists</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="p-5 border border-gray-200 dark:border-slate-600 rounded-2xl hover:border-primary-500 transition-colors cursor-pointer flex justify-between items-center bg-gray-50 dark:bg-slate-900/50">
+                            <div>
+                                <h4 class="font-bold text-lg">City Dermatology Clinic</h4>
+                                <p class="text-sm text-gray-500 mt-1">1.2 miles away • Dr. Rebecca Miles</p>
+                            </div>
+                            <div class="flex items-center text-yellow-500 font-bold gap-1 bg-yellow-50 dark:bg-yellow-900/40 px-3 py-1 rounded-full text-sm">
+                                ★ 4.8
+                            </div>
+                        </div>
+                        
+                        <div class="p-5 border border-primary-500 dark:border-primary-500 rounded-2xl transition-colors cursor-pointer flex justify-between items-center bg-primary-50 dark:bg-primary-900/20">
+                            <div>
+                                <h4 class="font-bold text-lg text-primary-900 dark:text-primary-100">Metro General Hospital</h4>
+                                <p class="text-sm text-primary-700 dark:text-primary-300 mt-1">3.0 miles away • Urgent Care Option</p>
+                            </div>
+                            <div class="flex items-center text-yellow-500 font-bold gap-1 bg-yellow-100 dark:bg-yellow-900/40 px-3 py-1 rounded-full text-sm">
+                                ★ 4.9
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Booking Form -->
+                <div class="bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-xl dark:shadow-[0_20px_50px_rgb(0,0,0,0.2)] border border-primary-100 dark:border-primary-900/50 relative">
+                    <div class="absolute -top-4 -right-4 w-20 h-20 bg-primary-100 dark:bg-primary-900 rounded-full blur-2xl opacity-60"></div>
+                    <form onsubmit="event.preventDefault(); this.innerHTML='<div class=\'py-20 text-center space-y-4\'><div class=\'w-20 h-20 bg-green-100 text-green-600 rounded-full mx-auto flex items-center justify-center\'><svg class=\'w-10 h-10\' fill=\'none\' stroke=\'currentColor\' viewBox=\'0 0 24 24\'><path stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'3\' d=\'M5 13l4 4L19 7\'></path></svg></div><h3 class=\'text-3xl text-primary-600 font-bold\'>Booking Validated!</h3><p class=\'text-gray-500\'>The hospital will contact you via email shortly.</p></div>'" class="space-y-5 relative z-10">
+                        <h3 class="text-2xl font-bold mb-6">Request Appointment</h3>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Selected Hospital</label>
+                            <input type="text" readonly value="Metro General Hospital" class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-600 bg-gray-100 dark:bg-slate-900/80 cursor-not-allowed">
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Date</label>
+                                <input type="date" required class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-600 bg-gray-50 dark:bg-slate-900/50">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Time</label>
+                                <select required class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-slate-600 bg-gray-50 dark:bg-slate-900/50">
+                                    <option>Morning (9AM)</option>
+                                    <option>Afternoon (2PM)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="w-full py-4 mt-8 bg-primary-600 hover:bg-primary-700 text-white rounded-xl font-bold shadow-lg shadow-primary-500/30 transition-all">
+                           Confirm Booking
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-8 text-center text-sm text-gray-500 dark:text-gray-400 bg-white/50 dark:bg-slate-800/50 border-t border-gray-100 dark:border-slate-700">
+        &copy; 2026 Skin AI Healthcare. All rights reserved. <br>
+        <span class="text-xs opacity-70">For demo purposes only. Not authentic medical advice.</span>
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+        }
+
+        function toggleView(view) {
+            document.getElementById('view-landing').classList.add('hidden');
+            document.getElementById('view-dashboard').classList.add('hidden');
+            document.getElementById('view-login').classList.add('hidden');
+            document.getElementById('view-appointment').classList.add('hidden');
+            document.getElementById('view-' + view).classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const btn = document.getElementById('loginBtn');
+            btn.innerHTML = `<svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg> Authenticating...`;
+            
+            setTimeout(() => {
+                toggleView('dashboard');
+                btn.innerHTML = "Log In";
+            }, 1200);
+        }
+
+        function handleImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const imgPreview = document.getElementById('image-preview');
+                    imgPreview.src = e.target.result;
+                    imgPreview.classList.remove('hidden');
+                    document.getElementById('upload-prompt').classList.add('opacity-0');
+                    
+                    const btn = document.getElementById('predict-btn');
+                    btn.disabled = false;
+                    btn.className = "w-full py-4 text-lg font-bold rounded-2xl shadow-xl transition-all scale-100 bg-gradient-to-r from-primary-600 to-blue-600 text-white hover:scale-[1.02] active:scale-95";
+                    
+                    // Reset results
+                    document.getElementById('results').classList.add('hidden');
+                    document.getElementById('results-placeholder').classList.remove('hidden');
+                    document.getElementById('confidence-bar').style.width = '0%';
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function runAnalysis() {
+            document.getElementById('results-placeholder').classList.add('hidden');
+            document.getElementById('results').classList.add('hidden');
+            document.getElementById('loading').classList.remove('hidden');
+
+            setTimeout(() => {
+                document.getElementById('loading').classList.add('hidden');
+                document.getElementById('results').classList.remove('hidden');
+                
+                // Demo values
+                const diseases = ["Melanoma", "Acne", "Eczema"];
+                const pick = diseases[Math.floor(Math.random() * diseases.length)];
+                
+                document.getElementById('diagnosis').innerText = pick;
+                
+                const score = (85 + Math.random() * 14).toFixed(1);
+                document.getElementById('confidence').innerText = score + '%';
+                
+                // Animate bar
+                setTimeout(() => {
+                    document.getElementById('confidence-bar').style.width = score + '%';
+                }, 100);
+
+                if(pick === 'Melanoma') {
+                    document.getElementById('severity').innerText = 'Severity is Critical: We strongly recommend seeing a specialist immediately.';
+                    document.getElementById('severity').parentElement.classList.remove('hidden');
+                    document.getElementById('precautions').innerText = 'A change in an existing mole or the development of a new unusual-looking growth on your skin. Consult a dermatologist rapidly.';
+                } else if (pick === 'Acne') {
+                    document.getElementById('severity').parentElement.classList.add('hidden');
+                    document.getElementById('precautions').innerText = 'Wash your face twice daily with a gentle cleanser, avoid scrubbing, and do not pick or squeeze pimples.';
+                } else {
+                    document.getElementById('severity').parentElement.classList.add('hidden');
+                    document.getElementById('precautions').innerText = 'Moisturize frequently, avoid taking excessively hot showers, and use gentle soaps to repair the skin barrier.';
+                }
+
+            }, 2500); // Simulate network latency & OpenCV processing
+        }
+    </script>
+</body>
+</html>

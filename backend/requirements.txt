@@ -1,0 +1,11 @@
+Flask==3.0.0
+Flask-CORS==4.0.0
+PyMongoDB==0.1.0 # Or pymongo
+pymongo==4.5.0
+tensorflow==2.15.0
+opencv-python==4.8.1.78
+numpy==1.26.2
+PyJWT==2.8.0
+bcrypt==4.0.1
+python-dotenv==1.0.0
+reportlab==4.0.7
